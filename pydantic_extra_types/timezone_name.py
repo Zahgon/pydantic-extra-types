@@ -36,10 +36,7 @@ def _tz_provider_from_pytz() -> set[str]:  # pragma: no cover
 
 def _warn_about_pytz_usage() -> None:
     """Warn about using pytz with Python 3.9 or later."""
-    warnings.warn(  # pragma: no cover
-        'Projects using Python 3.9 or later should be using the support now included as part of the standard library. '
-        'Please consider switching to the standard library (zoneinfo) module.'
-    )
+    pass
 
 
 def get_timezones() -> set[str]:
@@ -133,8 +130,7 @@ class TimeZoneNameSettings(type):
 
 def timezone_name_settings(**kwargs: Any) -> Callable[[type[TimeZoneName]], type[TimeZoneName]]:
     def wrapper(cls: type[TimeZoneName]) -> type[TimeZoneName]:
-        cls.strict = kwargs.get('strict', True)
-        return cls
+        pass
 
     return wrapper
 
@@ -206,13 +202,7 @@ class TimeZoneName(str):
         Raises:
             PydanticCustomError: If the timezone name is not valid.
         """
-        if __input_value not in cls.allowed_values:  # be fast for the most common case
-            if not cls.strict:
-                upper_value = __input_value.strip().upper()
-                if upper_value in cls.allowed_values_upper_to_correct:
-                    return cls(cls.allowed_values_upper_to_correct[upper_value])
-            raise PydanticCustomError('TimeZoneName', 'Invalid timezone name.')
-        return cls(__input_value)
+        pass
 
     @classmethod
     def __get_pydantic_core_schema__(

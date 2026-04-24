@@ -48,20 +48,4 @@ class ULID(_repr.Representation):
 
     @classmethod
     def _validate_ulid(cls, value: Any, handler: core_schema.ValidatorFunctionWrapHandler) -> Any:
-        ulid: _ULID
-        if isinstance(value, bool):
-            raise PydanticCustomError('ulid_format', 'Unrecognized format')
-        try:
-            if isinstance(value, int):
-                ulid = _ULID.from_int(value)
-            elif isinstance(value, str):
-                ulid = _ULID.from_str(value)
-            elif isinstance(value, uuid.UUID):
-                ulid = _ULID.from_uuid(value)
-            elif isinstance(value, _ULID):
-                ulid = value
-            else:
-                ulid = _ULID.from_bytes(value)
-        except ValueError as e:
-            raise PydanticCustomError('ulid_format', 'Unrecognized format') from e
-        return handler(ulid)
+        pass

@@ -115,20 +115,7 @@ class PhoneNumber(str):
 
     @classmethod
     def _validate(cls, phone_number: str, _: core_schema.ValidationInfo) -> str:
-        try:
-            parsed_number = phonenumbers.parse(phone_number, cls.default_region_code)
-        except phonenumbers.phonenumberutil.NumberParseException as exc:
-            raise PydanticCustomError('value_error', 'value is not a valid phone number') from exc
-        if not phonenumbers.is_valid_number(parsed_number):
-            raise PydanticCustomError('value_error', 'value is not a valid phone number')
-
-        if cls.supported_regions and not any(
-            phonenumbers.is_valid_number_for_region(parsed_number, region_code=region)
-            for region in cls.supported_regions
-        ):
-            raise PydanticCustomError('value_error', 'value is not from a supported region')
-
-        return phonenumbers.format_number(parsed_number, getattr(phonenumbers.PhoneNumberFormat, cls.phone_format))
+        pass
 
     def __eq__(self, other: Any) -> bool:
         return super().__eq__(other)
@@ -197,30 +184,7 @@ class PhoneNumberValidator:
         supported_regions: Sequence[str] | None,
         phone_number: Any,
     ) -> str:
-        if not phone_number:
-            raise PydanticCustomError('value_error', 'value is not a valid phone number')
-
-        if not isinstance(phone_number, (str, BasePhoneNumber)):
-            raise PydanticCustomError('value_error', 'value is not a valid phone number')
-
-        parsed_number = None
-        if isinstance(phone_number, BasePhoneNumber):
-            parsed_number = phone_number
-        else:
-            try:
-                parsed_number = phonenumbers.parse(phone_number, region=region)
-            except NumberParseException as exc:
-                raise PydanticCustomError('value_error', 'value is not a valid phone number') from exc
-
-        if not phonenumbers.is_valid_number(parsed_number):
-            raise PydanticCustomError('value_error', 'value is not a valid phone number')
-
-        if supported_regions and not any(
-            phonenumbers.is_valid_number_for_region(parsed_number, region_code=region) for region in supported_regions
-        ):
-            raise PydanticCustomError('value_error', 'value is not from a supported region')
-
-        return phonenumbers.format_number(parsed_number, getattr(phonenumbers.PhoneNumberFormat, number_format))
+        pass
 
     def __get_pydantic_core_schema__(self, source: type[Any], handler: GetCoreSchemaHandler) -> core_schema.CoreSchema:
         return core_schema.no_info_before_validator_function(

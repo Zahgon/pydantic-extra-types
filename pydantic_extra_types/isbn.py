@@ -21,10 +21,7 @@ def isbn10_digit_calc(isbn: str) -> str:
     Returns:
         The calculated last digit of the ISBN-10 value.
     """
-    total = sum(int(digit) * (10 - idx) for idx, digit in enumerate(isbn[:9]))
-    diff = (11 - total) % 11
-    valid_check_digit = 'X' if diff == 10 else str(diff)
-    return valid_check_digit
+    pass
 
 
 def isbn13_digit_calc(isbn: str) -> str:
@@ -36,11 +33,7 @@ def isbn13_digit_calc(isbn: str) -> str:
     Returns:
         The calculated last digit of the ISBN-13 value.
     """
-    total = sum(int(digit) * factor for digit, factor in zip(isbn[:12], it.cycle((1, 3))))
-
-    check_digit = (10 - total) % 10
-
-    return str(check_digit)
+    pass
 
 
 class ISBN(str):
@@ -93,9 +86,7 @@ class ISBN(str):
         Raises:
             PydanticCustomError: If the ISBN is not valid.
         """
-        cls.validate_isbn_format(__input_value)
-
-        return cls.convert_isbn10_to_isbn13(__input_value)
+        pass
 
     @staticmethod
     def validate_isbn_format(value: str) -> None:
@@ -107,26 +98,7 @@ class ISBN(str):
         Raises:
             PydanticCustomError: If the ISBN is not valid.
         """
-        isbn_length = len(value)
-
-        if isbn_length not in (10, 13):
-            raise PydanticCustomError('isbn_length', f'Length for ISBN must be 10 or 13 digits, not {isbn_length}')
-
-        if isbn_length == 10:
-            if not value[:-1].isdigit() or ((value[-1] != 'X') and (not value[-1].isdigit())):
-                raise PydanticCustomError('isbn10_invalid_characters', 'First 9 digits of ISBN-10 must be integers')
-            if isbn10_digit_calc(value) != value[-1]:
-                raise PydanticCustomError('isbn_invalid_digit_check_isbn10', 'Provided digit is invalid for given ISBN')
-
-        if isbn_length == 13:
-            if not value.isdigit():
-                raise PydanticCustomError('isbn13_invalid_characters', 'All digits of ISBN-13 must be integers')
-            if value[:3] not in ('978', '979'):
-                raise PydanticCustomError(
-                    'isbn_invalid_early_characters', 'The first 3 digits of ISBN-13 must be 978 or 979'
-                )
-            if isbn13_digit_calc(value) != value[-1]:
-                raise PydanticCustomError('isbn_invalid_digit_check_isbn13', 'Provided digit is invalid for given ISBN')
+        pass
 
     @staticmethod
     def convert_isbn10_to_isbn13(value: str) -> str:
@@ -138,9 +110,4 @@ class ISBN(str):
         Returns:
             The converted ISBN or the original value if no conversion is necessary.
         """
-        if len(value) == 10:
-            base_isbn = f'978{value[:-1]}'
-            isbn13_digit = isbn13_digit_calc(base_isbn)
-            return ISBN(f'{base_isbn}{isbn13_digit}')
-
-        return ISBN(value)
+        pass

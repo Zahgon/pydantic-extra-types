@@ -66,39 +66,15 @@ class CronStr(str):
         return obj
 
     def _apply_cron(self, cron_obj: Cron) -> None:
-        self.cron_obj = cron_obj
-        self.minute, self.hour, self.day_of_the_month, self.month, self.day_of_the_week = str(self).split()
+        pass
 
     @classmethod
     def _validate(cls, value: Any) -> tuple[str, Cron]:
-        if not isinstance(value, str):
-            raise PydanticCustomError('cron_str_type', 'Cron expression must be a string')
-
-        cron_expression = value.strip()
-        if not cron_expression:
-            raise PydanticCustomError('cron_str_empty', 'Cron expression must not be empty')
-
-        parts = cron_expression.split()
-        if len(parts) != len(cls._component_names):
-            parts_list = ', '.join(cls._component_names)
-            raise PydanticCustomError(
-                'cron_str_components',
-                f'Cron expression must contain {len(cls._component_names)} space separated components: {parts_list}',
-            )
-
-        try:
-            cron_obj = Cron(cron_expression)
-        except (TypeError, ValueError) as exc:
-            raise PydanticCustomError('cron_str_invalid', str(exc)) from exc
-
-        # `cron-converter` may normalise components (e.g. remove duplicate spaces),
-        # so we reuse its canonical representation.
-        return cron_obj.to_string(), cron_obj
+        pass
 
     @classmethod
     def validate(cls, __input_value: Any, _: core_schema.ValidationInfo) -> CronStr:
-        cron_expression, cron_obj = cls._validate(__input_value)
-        return cls(cron_expression, _cron=cron_obj)
+        pass
 
     @classmethod
     def __get_pydantic_core_schema__(cls, source_type: Any, handler: GetCoreSchemaHandler) -> core_schema.CoreSchema:
@@ -115,14 +91,13 @@ class CronStr(str):
 
     def schedule(self, start_date: datetime | None = None, timezone_str: str | None = None) -> CronSeeker:
         """Return the iterator produced by `cron-converter` for this expression."""
-        return self.cron_obj.schedule(start_date=start_date, timezone_str=timezone_str)
+        pass
 
     def next_after(self, start_date: datetime | None = None, timezone_str: str | None = None) -> datetime:
         """Return the first run datetime after `start_date` (or now if omitted)."""
-        seeker = self.schedule(start_date=start_date, timezone_str=timezone_str)
-        return seeker.next()
+        pass
 
     @property
     def next_run(self) -> str:
         """Return the next run as an ISO formatted string (shortcut for backwards compatibility)."""
-        return self.next_after().isoformat()
+        pass

@@ -41,27 +41,7 @@ class JsonSchema(dict[str, Any]):
 
     @classmethod
     def _validate(cls, __input_value: str | dict[str, Any], _: core_schema.ValidationInfo) -> JsonSchema:
-        if isinstance(__input_value, str):
-            try:
-                schema = json.loads(__input_value)
-            except json.JSONDecodeError as exc:
-                raise PydanticCustomError('json_schema_invalid_json', 'Input string must be valid JSON') from exc
-        else:
-            schema = __input_value
-
-        if not isinstance(schema, dict):
-            raise PydanticCustomError('json_schema_type', 'JSON Schema must be a JSON object')
-
-        try:
-            Draft202012Validator.check_schema(schema)
-        except SchemaError as exc:
-            raise PydanticCustomError(
-                'json_schema_invalid',
-                'Input must be a valid JSON Schema: {reason}',
-                {'reason': exc.message},
-            ) from exc
-
-        return cls(deepcopy(schema))
+        pass
 
     @classmethod
     def __get_pydantic_core_schema__(

@@ -100,9 +100,7 @@ class LanguageAlpha2(str):
         Returns:
             The validated language code in the ISO 639-1 alpha-2 format.
         """
-        if __input_value not in _index_by_alpha2():
-            raise PydanticCustomError('language_alpha2', 'Invalid language alpha2 code')
-        return cls(__input_value)
+        pass
 
     @classmethod
     def __get_pydantic_core_schema__(
@@ -142,12 +140,12 @@ class LanguageAlpha2(str):
     @property
     def alpha3(self) -> str:
         """The language code in the [ISO 639-3 alpha-3](https://en.wikipedia.org/wiki/ISO_639-3) format."""
-        return _index_by_alpha2()[self].alpha3
+        pass
 
     @property
     def name(self) -> str:
         """The language name."""
-        return _index_by_alpha2()[self].name
+        pass
 
 
 class LanguageName(str):
@@ -182,9 +180,7 @@ class LanguageName(str):
         Returns:
             The validated language name.
         """
-        if __input_value not in _index_by_name():
-            raise PydanticCustomError('language_name', 'Invalid language name')
-        return cls(__input_value)
+        pass
 
     @classmethod
     def __get_pydantic_core_schema__(
@@ -208,12 +204,12 @@ class LanguageName(str):
     @property
     def alpha2(self) -> Union[str, None]:
         """The language code in the [ISO 639-1 alpha-2](https://en.wikipedia.org/wiki/ISO_639-1) format. Does not exist for all languages."""
-        return _index_by_name()[self].alpha2
+        pass
 
     @property
     def alpha3(self) -> str:
         """The language code in the [ISO 639-3 alpha-3](https://en.wikipedia.org/wiki/ISO_639-3) format."""
-        return _index_by_name()[self].alpha3
+        pass
 
 
 class ISO639_3(str):
@@ -253,11 +249,7 @@ class ISO639_3(str):
         Raises:
             PydanticCustomError: If the ISO 639-3 language code is not valid.
         """
-        if __input_value not in cls.allowed_values:
-            raise PydanticCustomError(
-                'ISO649_3', 'Invalid ISO 639-3 language code. See https://en.wikipedia.org/wiki/ISO_639-3'
-            )
-        return cls(__input_value)
+        pass
 
     @classmethod
     def __get_pydantic_core_schema__(
@@ -335,11 +327,7 @@ class ISO639_5(str):
         Raises:
             PydanticCustomError: If the ISO 639-5 language code is not valid.
         """
-        if __input_value not in cls.allowed_values:
-            raise PydanticCustomError(
-                'ISO649_5', 'Invalid ISO 639-5 language code. See https://en.wikipedia.org/wiki/ISO_639-5'
-            )
-        return cls(__input_value)
+        pass
 
     @classmethod
     def __get_pydantic_core_schema__(

@@ -32,39 +32,19 @@ class MimeTypeInfo:
 @lru_cache
 def _all_mime_types() -> list[MimeTypeInfo]:
     """Build a list of all MIME types from the enum classes."""
-    mime_types = []
-    for enum_class, category in [
-        (_ApplicationEnum, 'application'),
-        (_AudioEnum, 'audio'),
-        (_FontEnum, 'font'),
-        (_HapticsEnum, 'haptics'),
-        (_ImageEnum, 'image'),
-        (_MessageEnum, 'message'),
-        (_ModelEnum, 'model'),
-        (_MultipartEnum, 'multipart'),
-        (_TextEnum, 'text'),
-        (_VideoEnum, 'video'),
-    ]:
-        for mime in enum_class:
-            mime_types.append(MimeTypeInfo(mime_type=mime.value, category=category))
-    return mime_types
+    pass
 
 
 @lru_cache
 def _index_by_mime_type() -> dict[str, MimeTypeInfo]:
     """Create an index of MIME types by their full type string (case-insensitive)."""
-    return {mime.mime_type.lower(): mime for mime in _all_mime_types()}
+    pass
 
 
 @lru_cache
 def _index_by_category() -> dict[str, list[str]]:
     """Create an index of MIME types grouped by category."""
-    result: dict[str, list[str]] = {}
-    for mime in _all_mime_types():
-        if mime.category not in result:
-            result[mime.category] = []
-        result[mime.category].append(mime.mime_type)
-    return result
+    pass
 
 
 class _ApplicationEnum(StrEnum):  # pragma: no cover
@@ -2517,11 +2497,7 @@ class MimeType(str):
     @classmethod
     def _validate(cls, __input_value: str, _: core_schema.ValidationInfo) -> MimeType:
         # Store the original mime_type for retrieval
-        mime_info = _index_by_mime_type().get(__input_value.lower())
-        if mime_info is None:
-            raise PydanticCustomError('mime_type', 'Invalid MIME type')
-        # Return the original case from the data
-        return cls(mime_info.mime_type)
+        pass
 
     @classmethod
     def __get_pydantic_core_schema__(
@@ -2544,7 +2520,7 @@ class MimeType(str):
     @property
     def category(self) -> str:
         """The category of the MIME type (e.g., 'application', 'audio', 'video')."""
-        return _index_by_mime_type()[self.lower()].category
+        pass
 
 
 # Keep old class names for backward compatibility

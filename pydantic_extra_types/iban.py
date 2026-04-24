@@ -106,14 +106,7 @@ def _validate_iban_check_digits(iban: str) -> bool:
     3. Compute remainder of the resulting number divided by 97
     4. If remainder is 1, the IBAN is valid
     """
-    rearranged = iban[4:] + iban[:4]
-    numeric = ''
-    for char in rearranged:
-        if char.isdigit():
-            numeric += char
-        else:
-            numeric += str(ord(char) - ord('A') + 10)
-    return int(numeric) % 97 == 1
+    pass
 
 
 class IBAN(str):
@@ -149,59 +142,4 @@ class IBAN(str):
     @classmethod
     def _validate(cls, __input_value: str, _: Any) -> IBAN:
         # Remove spaces and convert to uppercase
-        iban = __input_value.replace(' ', '').upper()
-
-        # Check minimum length
-        if len(iban) < 5:
-            raise PydanticCustomError('iban_invalid_length', 'Invalid IBAN: too short')
-
-        # Check that first two characters are letters (country code)
-        country_code = iban[:2]
-        if not country_code.isalpha():
-            raise PydanticCustomError(
-                'iban_invalid_country_code',
-                'Invalid IBAN: country code must be two letters',
-            )
-
-        # Validate country code and length
-        expected_length = IBAN_COUNTRY_CODE_LENGTH.get(country_code)
-        if expected_length is None:
-            raise PydanticCustomError(
-                'iban_invalid_country_code',
-                'Invalid IBAN: unknown country code {country_code}',
-                {'country_code': country_code},
-            )
-
-        if len(iban) != expected_length:
-            raise PydanticCustomError(
-                'iban_invalid_length',
-                'Invalid IBAN: expected {expected_length} characters for {country_code}, got {actual_length}',
-                {
-                    'expected_length': expected_length,
-                    'country_code': country_code,
-                    'actual_length': len(iban),
-                },
-            )
-
-        # Check that remaining characters are alphanumeric
-        if not iban[2:].isalnum():
-            raise PydanticCustomError(
-                'iban_invalid_characters',
-                'Invalid IBAN: must contain only alphanumeric characters',
-            )
-
-        # Validate check digits (positions 3-4 must be digits)
-        if not iban[2:4].isdigit():
-            raise PydanticCustomError(
-                'iban_invalid_check_digits',
-                'Invalid IBAN: check digits must be numeric',
-            )
-
-        # Validate using MOD-97 algorithm
-        if not _validate_iban_check_digits(iban):
-            raise PydanticCustomError(
-                'iban_invalid_checksum',
-                'Invalid IBAN: checksum validation failed',
-            )
-
-        return cls(iban)
+        pass

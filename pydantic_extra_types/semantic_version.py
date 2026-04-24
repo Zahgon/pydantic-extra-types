@@ -24,7 +24,7 @@ class SemanticVersion(semver.Version):
         _handler: Callable[[Any], core_schema.CoreSchema],
     ) -> core_schema.CoreSchema:
         def validate_from_str(value: str) -> SemanticVersion:
-            return cls.parse(value)
+            pass
 
         from_str_schema = core_schema.chain_schema(
             [
@@ -56,4 +56,4 @@ class SemanticVersion(semver.Version):
 
     @classmethod
     def validate_from_str(cls, value: str) -> 'SemanticVersion':
-        return cls.parse(value)
+        pass

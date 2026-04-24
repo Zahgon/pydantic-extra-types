@@ -107,18 +107,7 @@ def uuid7() -> uuid.UUID:
     On Python 3.14+, uses ``uuid.uuid7()`` from the standard library.
     On older versions, requires the ``uuid-utils`` package.
     """
-    if sys.version_info >= (3, 14):
-        return uuid.uuid7()
-    else:  # pragma: no cover
-        try:
-            import uuid_utils
-
-            return uuid.UUID(str(uuid_utils.uuid7()))
-        except ModuleNotFoundError as e:
-            raise ImportError(
-                'Generating UUID v7 on Python < 3.14 requires the "uuid-utils" package. '
-                'Install it with: pip install uuid-utils'
-            ) from e
+    pass
 
 
 def uuid7_to_datetime(value: uuid.UUID) -> datetime:
@@ -134,8 +123,4 @@ def uuid7_to_datetime(value: uuid.UUID) -> datetime:
     # > 2024-04-25 23:07:27.818000+00:00
     ```
     """
-    if value.version != 7:
-        raise ValueError(f'Expected UUID version 7, got version {value.version}')
-
-    timestamp_ms = value.int >> 80 & _UUID7_TIMESTAMP_BITMASK
-    return datetime.fromtimestamp(timestamp_ms / 1000.0, tz=timezone.utc)
+    pass

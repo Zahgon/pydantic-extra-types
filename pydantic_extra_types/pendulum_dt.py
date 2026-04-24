@@ -77,24 +77,7 @@ class DateTime(_DateTime, metaclass=DateTimeSettings):
         Returns:
             The validated value or raises a PydanticCustomError.
         """
-        # if we are passed an existing instance, pass it straight through.
-        if isinstance(value, (_DateTime, datetime)):
-            return DateTime.instance(value)
-        try:
-            # probably the best way to have feature parity with
-            # https://docs.pydantic.dev/latest/api/standard_library_types/#datetimedatetime
-            value = handler(value)
-            return DateTime.instance(value)
-        except ValueError:
-            try:
-                value = parse(value, strict=cls.strict)
-                if isinstance(value, _DateTime):
-                    return DateTime.instance(value)
-                raise ValueError(f'value is not a valid datetime it is a {type(value)}')
-            except ValueError:
-                raise
-            except Exception as exc:
-                raise PydanticCustomError('value_error', 'value is not a valid datetime') from exc
+        pass
 
 
 class Time(_Time):
@@ -142,21 +125,7 @@ class Time(_Time):
         Returns:
             The validated value or raises a PydanticCustomError.
         """
-        # if we are passed an existing instance, pass it straight through.
-        if isinstance(value, (_Time, time)):
-            return Time.instance(value, tz=value.tzinfo)
-
-        # otherwise, parse it.
-        try:
-            parsed = parse(value, exact=True)
-            if isinstance(parsed, _DateTime):
-                dt = DateTime.instance(parsed)
-                return Time.instance(dt.time())
-            if isinstance(parsed, _Time):
-                return Time.instance(parsed)
-            raise ValueError(f'value is not a valid time it is a {type(parsed)}')
-        except Exception as exc:
-            raise PydanticCustomError('value_error', 'value is not a valid time') from exc
+        pass
 
 
 class Date(_Date):
@@ -204,18 +173,7 @@ class Date(_Date):
         Returns:
             The validated value or raises a PydanticCustomError.
         """
-        # if we are passed an existing instance, pass it straight through.
-        if isinstance(value, (_Date, date)):
-            return Date(value.year, value.month, value.day)
-
-        # otherwise, parse it.
-        try:
-            parsed = parse(value)
-            if isinstance(parsed, (_DateTime, _Date)):
-                return Date(parsed.year, parsed.month, parsed.day)
-            raise ValueError(f'value is not a valid date it is a {type(parsed)}')
-        except Exception as exc:
-            raise PydanticCustomError('value_error', 'value is not a valid date') from exc
+        pass
 
 
 class Duration(_Duration):
@@ -324,54 +282,7 @@ class Duration(_Duration):
         Returns:
             The validated value or raises a PydanticCustomError.
         """
-
-        if isinstance(value, _Duration):
-            return Duration(
-                years=value.years,
-                months=value.months,
-                weeks=value.weeks,
-                days=value.remaining_days,
-                hours=value.hours,
-                minutes=value.minutes,
-                seconds=value.remaining_seconds,
-                microseconds=value.microseconds,
-            )
-
-        if isinstance(value, timedelta):
-            return Duration(
-                days=value.days,
-                seconds=value.seconds,
-                microseconds=value.microseconds,
-            )
-
-        assert isinstance(value, str)
-        try:
-            # 'P' alone is not a valid ISO 8601 duration (must have at least one designator like P0D)
-            if value in ('P', '-P'):
-                raise ValueError('P alone is not a valid ISO 8601 duration')
-
-            # https://github.com/python-pendulum/pendulum/issues/532
-            if value.startswith('-'):
-                parsed = parse(value.lstrip('-'), exact=True)
-            else:
-                parsed = parse(value, exact=True)
-            if not isinstance(parsed, _Duration):
-                raise ValueError(f'value is not a valid duration it is a {type(parsed)}')
-            if value.startswith('-'):
-                parsed = -parsed
-
-            return Duration(
-                years=parsed.years,
-                months=parsed.months,
-                weeks=parsed.weeks,
-                days=parsed.remaining_days,
-                hours=parsed.hours,
-                minutes=parsed.minutes,
-                seconds=parsed.remaining_seconds,
-                microseconds=parsed.microseconds,
-            )
-        except Exception as exc:
-            raise PydanticCustomError('value_error', 'value is not a valid duration') from exc
+        pass
 
 
 class Interval(_Interval[Any]):
@@ -410,7 +321,7 @@ class Interval(_Interval[Any]):
 
     @classmethod
     def _instance(cls, value: _Interval[Any]) -> Interval:
-        return Interval(value.start, value.end, absolute=getattr(value, '_absolute', False))
+        pass
 
     @classmethod
     def _validate(cls, value: Any, handler: core_schema.ValidatorFunctionWrapHandler) -> Interval:
@@ -423,15 +334,4 @@ class Interval(_Interval[Any]):
         Returns:
             The validated value or raises a PydanticCustomError.
         """
-        # if we are passed an existing instance, pass it straight through.
-        if isinstance(value, _Interval):
-            return cls._instance(value)
-
-        # otherwise, parse it.
-        try:
-            parsed = parse(value)
-            if isinstance(parsed, _Interval):
-                return cls._instance(parsed)
-            raise ValueError(f'value is not a valid interval it is a {type(parsed)}')
-        except Exception as exc:
-            raise PydanticCustomError('value_error', 'value is not a valid interval') from exc
+        pass

@@ -30,21 +30,11 @@ class DomainStr(str):
             str: The parsed domain name.
 
         """
-        return cls._validate(__input_value)
+        pass
 
     @classmethod
     def _validate(cls, v: Any) -> DomainStr:
-        if not isinstance(v, str):
-            raise PydanticCustomError('domain_type', 'Value must be a string')
-
-        v = v.strip().lower()
-        if len(v) < 1 or len(v) > 253:
-            raise PydanticCustomError('domain_length', 'Domain must be between 1 and 253 characters')
-
-        if not re.match(cls._domain_re_pattern, v):
-            raise PydanticCustomError('domain_format', 'Invalid domain format')
-
-        return cls(v)
+        pass
 
     @classmethod
     def __get_pydantic_core_schema__(cls, source_type: Any, handler: GetCoreSchemaHandler) -> core_schema.CoreSchema:

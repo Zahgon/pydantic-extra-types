@@ -59,7 +59,7 @@ class S3Path(str):
 
     @classmethod
     def _validate(cls, __input_value: str, _: core_schema.ValidationInfo) -> S3Path:
-        return cls(__input_value)
+        pass
 
     @classmethod
     def __get_pydantic_core_schema__(cls, source: type[Any], handler: GetCoreSchemaHandler) -> core_schema.CoreSchema:

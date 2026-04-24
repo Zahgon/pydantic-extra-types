@@ -199,30 +199,15 @@ class Coordinate(_repr.Representation):
 
     @classmethod
     def _parse_args(cls, value: Any, handler: core_schema.ValidatorFunctionWrapHandler) -> Any:
-        if isinstance(value, ArgsKwargs) and not value.kwargs:
-            n_args = len(value.args)
-            if n_args == 0:
-                value = cls._NULL_ISLAND
-            elif n_args == 1:
-                value = value.args[0]
-        return handler(value)
+        pass
 
     @classmethod
     def _parse_str(cls, value: Any, handler: core_schema.ValidatorFunctionWrapHandler) -> Any:
-        if not isinstance(value, str):
-            return value
-        try:
-            value = tuple(float(x) for x in value.split(','))
-        except ValueError as e:
-            raise PydanticCustomError(
-                'coordinate_error',
-                'value is not a valid coordinate: string is not recognized as a valid coordinate',
-            ) from e
-        return ArgsKwargs(args=value)
+        pass
 
     @classmethod
     def _parse_tuple(cls, value: Any, handler: core_schema.ValidatorFunctionWrapHandler) -> Any:
-        return ArgsKwargs(args=handler(value)) if isinstance(value, tuple) else value
+        pass
 
     def __str__(self) -> str:
         return f'{self.latitude},{self.longitude}'

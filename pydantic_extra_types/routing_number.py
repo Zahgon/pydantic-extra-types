@@ -58,7 +58,7 @@ class ABARoutingNumber(str):
 
     @classmethod
     def _validate(cls, __input_value: str, _: core_schema.ValidationInfo) -> ABARoutingNumber:
-        return cls(__input_value)
+        pass
 
     @classmethod
     def _validate_digits(cls, routing_number: str) -> None:
@@ -70,8 +70,7 @@ class ABARoutingNumber(str):
         Raises:
             PydanticCustomError: If the routing number is not all digits.
         """
-        if not routing_number.isdigit():
-            raise PydanticCustomError('aba_routing_number', 'routing number is not all digits')
+        pass
 
     @classmethod
     def _validate_routing_number(cls, routing_number: str) -> str:
@@ -84,7 +83,4 @@ class ABARoutingNumber(str):
         Raises:
             PydanticCustomError: If the routing number is incorrect.
         """
-        checksum = sum(int(digit) * factor for digit, factor in zip(routing_number, it.cycle((3, 7, 1))))
-        if checksum % 10:
-            raise PydanticCustomError('aba_routing_number', 'Incorrect ABA routing transit number')
-        return routing_number
+        pass

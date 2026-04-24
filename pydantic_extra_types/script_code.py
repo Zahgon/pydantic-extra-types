@@ -53,11 +53,7 @@ class ISO_15924(str):
         Raises:
             PydanticCustomError: If the ISO 15924 script code is not valid.
         """
-        if __input_value not in cls.allowed_values:
-            raise PydanticCustomError(
-                'ISO_15924', 'Invalid ISO 15924 script code. See https://en.wikipedia.org/wiki/ISO_15924'
-            )
-        return cls(__input_value)
+        pass
 
     @classmethod
     def __get_pydantic_core_schema__(

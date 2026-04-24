@@ -63,9 +63,4 @@ class MongoObjectId(str):
     @classmethod
     def validate(cls, value: str) -> ObjectId:
         """Validate the MongoObjectId str is a valid ObjectId instance."""
-        if not ObjectId.is_valid(value):
-            raise ValueError(
-                f"Invalid ObjectId {value} has to be 24 characters long and in the format '5f9f2f4b9d3c5a7b4c7e6c1d'."
-            )
-
-        return ObjectId(value)
+        pass

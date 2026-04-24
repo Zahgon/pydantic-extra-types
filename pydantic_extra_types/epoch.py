@@ -35,7 +35,7 @@ class _Base(datetime.datetime):
 
     @classmethod
     def _validate(cls, __input_value: Any, _: Any) -> datetime.datetime:
-        return EPOCH + datetime.timedelta(seconds=__input_value)
+        pass
 
     @classmethod
     def _f(cls, value: Any, serializer: Callable[[Any], Any]) -> Any:  # pragma: no cover
@@ -66,8 +66,7 @@ class Number(_Base):
 
     @classmethod
     def _f(cls, value: Any, serializer: Callable[[float], float]) -> float:
-        ts = value.timestamp()
-        return serializer(ts)
+        pass
 
 
 class Integer(_Base):
@@ -93,5 +92,4 @@ class Integer(_Base):
 
     @classmethod
     def _f(cls, value: Any, serializer: Callable[[int], int]) -> int:
-        ts = value.timestamp()
-        return serializer(int(ts))
+        pass

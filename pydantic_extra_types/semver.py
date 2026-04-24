@@ -46,7 +46,7 @@ class _VersionPydanticAnnotation(Version):
         _handler: Callable[[Any], core_schema.CoreSchema],
     ) -> core_schema.CoreSchema:
         def validate_from_str(value: str) -> Version:
-            return Version.parse(value)
+            pass
 
         from_str_schema = core_schema.chain_schema(
             [

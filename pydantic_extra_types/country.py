@@ -80,9 +80,7 @@ class CountryAlpha2(str):
 
     @classmethod
     def _validate(cls, __input_value: str, _: core_schema.ValidationInfo) -> CountryAlpha2:
-        if __input_value not in _index_by_alpha2():
-            raise PydanticCustomError('country_alpha2', 'Invalid country alpha2 code')
-        return cls(__input_value)
+        pass
 
     @classmethod
     def __get_pydantic_core_schema__(
@@ -104,17 +102,17 @@ class CountryAlpha2(str):
     @property
     def alpha3(self) -> str:
         """The country code in the [ISO 3166-1 alpha-3](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3) format."""
-        return _index_by_alpha2()[self].alpha3
+        pass
 
     @property
     def numeric_code(self) -> str:
         """The country code in the [ISO 3166-1 numeric](https://en.wikipedia.org/wiki/ISO_3166-1_numeric) format."""
-        return _index_by_alpha2()[self].numeric_code
+        pass
 
     @property
     def short_name(self) -> str:
         """The country short name."""
-        return _index_by_alpha2()[self].short_name
+        pass
 
 
 class CountryAlpha3(str):
@@ -139,9 +137,7 @@ class CountryAlpha3(str):
 
     @classmethod
     def _validate(cls, __input_value: str, _: core_schema.ValidationInfo) -> CountryAlpha3:
-        if __input_value not in _index_by_alpha3():
-            raise PydanticCustomError('country_alpha3', 'Invalid country alpha3 code')
-        return cls(__input_value)
+        pass
 
     @classmethod
     def __get_pydantic_core_schema__(
@@ -164,17 +160,17 @@ class CountryAlpha3(str):
     @property
     def alpha2(self) -> str:
         """The country code in the [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format."""
-        return _index_by_alpha3()[self].alpha2
+        pass
 
     @property
     def numeric_code(self) -> str:
         """The country code in the [ISO 3166-1 numeric](https://en.wikipedia.org/wiki/ISO_3166-1_numeric) format."""
-        return _index_by_alpha3()[self].numeric_code
+        pass
 
     @property
     def short_name(self) -> str:
         """The country short name."""
-        return _index_by_alpha3()[self].short_name
+        pass
 
 
 class CountryNumericCode(str):
@@ -199,9 +195,7 @@ class CountryNumericCode(str):
 
     @classmethod
     def _validate(cls, __input_value: str, _: core_schema.ValidationInfo) -> CountryNumericCode:
-        if __input_value not in _index_by_numeric_code():
-            raise PydanticCustomError('country_numeric_code', 'Invalid country numeric code')
-        return cls(__input_value)
+        pass
 
     @classmethod
     def __get_pydantic_core_schema__(
@@ -224,17 +218,17 @@ class CountryNumericCode(str):
     @property
     def alpha2(self) -> str:
         """The country code in the [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format."""
-        return _index_by_numeric_code()[self].alpha2
+        pass
 
     @property
     def alpha3(self) -> str:
         """The country code in the [ISO 3166-1 alpha-3](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3) format."""
-        return _index_by_numeric_code()[self].alpha3
+        pass
 
     @property
     def short_name(self) -> str:
         """The country short name."""
-        return _index_by_numeric_code()[self].short_name
+        pass
 
 
 class CountryShortName(str):
@@ -258,9 +252,7 @@ class CountryShortName(str):
 
     @classmethod
     def _validate(cls, __input_value: str, _: core_schema.ValidationInfo) -> CountryShortName:
-        if __input_value not in _index_by_short_name():
-            raise PydanticCustomError('country_short_name', 'Invalid country short name')
-        return cls(__input_value)
+        pass
 
     @classmethod
     def __get_pydantic_core_schema__(
@@ -275,14 +267,14 @@ class CountryShortName(str):
     @property
     def alpha2(self) -> str:
         """The country code in the [ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2) format."""
-        return _index_by_short_name()[self].alpha2
+        pass
 
     @property
     def alpha3(self) -> str:
         """The country code in the [ISO 3166-1 alpha-3](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-3) format."""
-        return _index_by_short_name()[self].alpha3
+        pass
 
     @property
     def numeric_code(self) -> str:
         """The country code in the [ISO 3166-1 numeric](https://en.wikipedia.org/wiki/ISO_3166-1_numeric) format."""
-        return _index_by_short_name()[self].numeric_code
+        pass

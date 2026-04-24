@@ -77,13 +77,12 @@ class PaymentCardNumber(str):
         Returns:
             The validated `PaymentCardNumber` instance.
         """
-        return cls(__input_value)
+        pass
 
     @property
     def masked(self) -> str:
         """The masked card number."""
-        num_masked = len(self) - 10  # len(bin) + len(last4) == 10
-        return f'{self.bin}{"*" * num_masked}{self.last4}'
+        pass
 
     @classmethod
     def validate_digits(cls, card_number: str) -> None:
@@ -95,8 +94,7 @@ class PaymentCardNumber(str):
         Raises:
             PydanticCustomError: If the card number is not all digits.
         """
-        if not card_number or not all('0' <= c <= '9' for c in card_number):
-            raise PydanticCustomError('payment_card_number_digits', 'Card number is not all digits')
+        pass
 
     @classmethod
     def validate_luhn_check_digit(cls, card_number: str) -> str:
@@ -112,20 +110,7 @@ class PaymentCardNumber(str):
         Raises:
             PydanticCustomError: If the card number is not valid.
         """
-        sum_ = int(card_number[-1])
-        length = len(card_number)
-        parity = length % 2
-        for i in range(length - 1):
-            digit = int(card_number[i])
-            if i % 2 == parity:
-                digit *= 2
-            if digit > 9:
-                digit -= 9
-            sum_ += digit
-        valid = sum_ % 10 == 0
-        if not valid:
-            raise PydanticCustomError('payment_card_number_luhn', 'Card number is not luhn valid')
-        return card_number
+        pass
 
     @classmethod
     def _identify_brand(cls, card_number: str) -> tuple[PaymentCardBrand, list[int]]:
@@ -137,66 +122,7 @@ class PaymentCardNumber(str):
         Returns:
             A tuple of (brand, required_length)
         """
-        # VISA
-        if card_number[0] == '4':
-            return PaymentCardBrand.visa, [13, 16, 19]
-
-        # Mastercard
-        if (51 <= int(card_number[:2]) <= 55) or (2221 <= int(card_number[:4]) <= 2720):
-            return PaymentCardBrand.mastercard, [16]
-
-        # American Express
-        if card_number[:2] in {'34', '37'}:
-            return PaymentCardBrand.amex, [15]
-
-        # MIR
-        if 2200 <= int(card_number[:4]) <= 2204:
-            return PaymentCardBrand.mir, list(range(16, 20))
-
-        # Maestro
-        if card_number[:4] in {'5018', '5020', '5038', '5893', '6304', '6759', '6761', '6762', '6763'} or card_number[
-            :6
-        ] in ('676770', '676774'):
-            return PaymentCardBrand.maestro, list(range(12, 20))
-
-        # Discover
-        if card_number.startswith('65') or 644 <= int(card_number[:3]) <= 649 or card_number.startswith('6011'):
-            return PaymentCardBrand.discover, list(range(16, 20))
-
-        # Verve
-        if (
-            506099 <= int(card_number[:6]) <= 506198
-            or 650002 <= int(card_number[:6]) <= 650027
-            or 507865 <= int(card_number[:6]) <= 507964
-        ):
-            return PaymentCardBrand.verve, [16, 18, 19]
-
-        # Dankort
-        if card_number[:4] in {'5019', '4571'}:
-            return PaymentCardBrand.dankort, [16]
-
-        # Troy
-        if card_number.startswith('9792'):
-            return PaymentCardBrand.troy, [16]
-
-        # UnionPay
-        if card_number[:2] in {'62', '81'}:
-            return PaymentCardBrand.unionpay, [16, 19]
-
-        # JCB
-        if 3528 <= int(card_number[:4]) <= 3589:
-            return PaymentCardBrand.jcb, [16, 19]
-
-        # Diners Club
-        if card_number[:2] in {'30', '36', '38', '39'}:
-            return PaymentCardBrand.diners_club, list(range(14, 20))
-
-        # More Diners Club
-        if card_number.startswith('55'):
-            return PaymentCardBrand.diners_club, [16]
-
-        # Other / Unknown
-        return PaymentCardBrand.other, []
+        pass
 
     @staticmethod
     def validate_brand(card_number: str) -> PaymentCardBrand:
@@ -213,15 +139,4 @@ class PaymentCardNumber(str):
         Raises:
             PydanticCustomError: If the card number is not valid.
         """
-        brand, required_length = PaymentCardNumber._identify_brand(card_number)
-
-        valid = len(card_number) in required_length if brand != PaymentCardBrand.other else True
-
-        if not valid:
-            raise PydanticCustomError(
-                'payment_card_number_brand',
-                f'Length for a {brand} card must be {" or ".join(map(str, required_length))}',
-                {'brand': brand, 'required_length': required_length},
-            )
-
-        return brand
+        pass

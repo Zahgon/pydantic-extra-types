@@ -23,13 +23,7 @@ def _isin_to_digits(isin: str) -> str:
     Returns:
         A string containing only digits.
     """
-    digits = []
-    for character in isin:
-        if character.isdigit():
-            digits.append(character)
-        else:
-            digits.append(str(ord(character) - ord('A') + 10))
-    return ''.join(digits)
+    pass
 
 
 def _validate_isin_check_digit(isin: str) -> bool:
@@ -41,18 +35,7 @@ def _validate_isin_check_digit(isin: str) -> bool:
     Returns:
         Whether the ISIN check digit is valid.
     """
-    digits = _isin_to_digits(isin)
-
-    total = 0
-    for idx, digit in enumerate(reversed(digits)):
-        number = int(digit)
-        if idx % 2 == 1:
-            number *= 2
-            if number > 9:
-                number -= 9
-        total += number
-
-    return total % 10 == 0
+    pass
 
 
 class ISIN(str):
@@ -108,9 +91,7 @@ class ISIN(str):
         Raises:
             PydanticCustomError: If the ISIN is not valid.
         """
-        value = __input_value.upper()
-        cls.validate_isin_format(value)
-        return cls(value)
+        pass
 
     @staticmethod
     def validate_isin_format(value: str) -> None:
@@ -122,19 +103,4 @@ class ISIN(str):
         Raises:
             PydanticCustomError: If the ISIN is not valid.
         """
-        isin_length = len(value)
-
-        if isin_length != 12:
-            raise PydanticCustomError('isin_length', f'Length for ISIN must be 12 characters, not {isin_length}')
-
-        if not value.isalnum():
-            raise PydanticCustomError('isin_invalid_characters', 'All characters of ISIN must be letters or digits')
-
-        if not value[:2].isalpha():
-            raise PydanticCustomError('isin_invalid_country_code', 'The first 2 characters of ISIN must be letters')
-
-        if not value[-1].isdigit():
-            raise PydanticCustomError('isin_invalid_check_digit', 'The last character of ISIN must be an integer')
-
-        if not _validate_isin_check_digit(value):
-            raise PydanticCustomError('isin_invalid_check_digit', 'Provided digit is invalid for given ISIN')
+        pass
